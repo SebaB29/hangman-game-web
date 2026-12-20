@@ -11,6 +11,7 @@
     <main class="app">
       <header class="title">
         <h1>AHORCADO</h1>
+        <p class="subtitle">Arcade Edition · 56.000+ palabras</p>
       </header>
 
       <div class="layout">
@@ -45,7 +46,7 @@
           <!-- Palabra perdida: fin de la racha -->
           <div id="lost" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lost-title">
             <h2 id="lost-title">PERDISTE</h2>
-            <p>La palabra era: <strong id="lost-word"></strong></p>
+            <p>La palabra era: <strong id="lost-word" class="word-reveal"></strong></p>
             <p>Racha: <strong id="lost-streak">0</strong> palabras</p>
 
             <form id="name-form">
@@ -70,6 +71,13 @@
           <section class="plate">
             <h3>Mis récords</h3>
             <ol id="local-list"></ol>
+          </section>
+          <section class="plate">
+            <h3>Controles</h3>
+            <ul class="controls-list">
+              <li><kbd>A–Z</kbd> / <kbd>Ñ</kbd> Probar letra</li>
+              <li><kbd>ESC</kbd> Volver al menú</li>
+            </ul>
           </section>
         </aside>
       </div>
