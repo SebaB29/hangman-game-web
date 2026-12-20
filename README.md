@@ -1,68 +1,77 @@
-# 🏴‍☠️ Hangman Web
+# 🔤 Hangman Game Web
 
-Versión web del **Ahorcado**: adiviná la palabra oculta letra por letra antes de quedarte sin intentos. Portado desde la versión de escritorio en Python (gamelib) a JavaScript y HTML5 Canvas, con un diccionario de más de 56.000 palabras. Sin dependencias ni proceso de build: son archivos estáticos que se pueden abrir directamente o desplegar en GitHub Pages.
+Versión web de **Ahorcado (Hangman Game)**, migrada desde su edición de escritorio hacia **HTML5 Canvas** y **JavaScript con módulos ES**, sin dependencias ni paso de *build*. Se ejecuta 100 % en el navegador y está pensada para desplegarse como sitio estático en **GitHub Pages** e integrarse al portal de juegos de `SebaB29`.
 
-## 🧩 Reglas
+🌐 **Demo en vivo:** https://sebab29.github.io/hangman-game-web/
 
-- Se elige una palabra al azar. Las letras aparecen ocultas (`_`).
-- Escribí una letra: si está en la palabra, se revelan todas sus posiciones. Si no está, suma un fallo y se dibuja una parte del ahorcado.
-- Repetir una letra ya usada no suma fallos.
-- Tenés **7 fallos**. Adivinar todas las letras gana la palabra.
-- Una **partida** es una racha de palabras ganadas seguidas. Termina al perder una palabra, y ahí se puede guardar la racha en el ranking.
+---
+
+## ✨ Características
+
+- **Diccionario amplio en español:** más de 56.000 palabras cargadas sin depender de un backend propio.
+- **Estética arcade neón:** visor con *scanlines* sutiles, casilleros luminosos auto-escalables para palabras largas, barra de vidas en el *canvas* y fichas de letras usadas en verde (acierto) o rojo (fallo).
+- **Tensión visual progresiva:** el dibujo del ahorcado evoluciona hasta 7 fallos, cambiando el acento de color hacia alerta y mostrando la expresión final al perder.
+- **Racha y rejugabilidad:** seguimiento de racha actual en partida y transiciones rápidas entre rondas desde los *overlays*.
+- **Ranking local persistente:** récords guardados en el navegador mediante `localStorage` con visualización de mejor puntaje y listado personal.
+- **Arquitectura modular:** lógica de juego separada de la interfaz y verificable con pruebas unitarias.
+
+---
+
+## 🏆 Reglas y puntaje
+
+Adiviná la palabra secreta letra por letra antes de alcanzar el límite de fallos (`MAX_FAILS = 7`). Cada acierto revela los casilleros correspondientes; si completás la palabra ganás la ronda y sumás a tu racha, y si agotás los intentos se revela la palabra final.
+
+---
 
 ## 🎮 Controles
 
-| Entrada       | Acción                              |
-|---------------|-------------------------------------|
-| Letras (A–Z, Ñ) | Probar una letra                  |
-| Esc           | Salir al menú (sin guardar)         |
+| Tecla / Control | Acción |
+|---|---|
+| `A`–`Z` / `Ñ` | Probar una letra |
+| `Esc` | Volver al menú |
 
-Las letras acentuadas se comparan sin acento: escribir `N` o `Ñ` acierta la N de `NIÑO`.
+---
 
-## 🏆 Puntaje
-
-El puntaje es la **racha**: cuántas palabras seguidas ganaste antes de perder. Al perder, la racha se puede guardar con un nombre (máx. 5 caracteres). El ranking local guarda las 10 mejores rachas, y la mejor se muestra en el menú y en el panel lateral.
-
-## 📁 Estructura
+## 📁 Estructura del proyecto
 
 ```text
 hangman-game-web/
-├── index.html          # Página principal
-├── css/style.css       # Estilos
+├── index.html          # Estructura del gabinete, overlays y panel lateral
+├── css/
+│   └── style.css       # Estilos arcade neón, placas y diseño responsive
 ├── js/
-│   ├── app.js          # Arranque
-│   ├── main.js         # Pantallas, partida y entrada
-│   ├── game.js         # Reglas de una palabra (sin DOM)
-│   ├── renderer.js     # Dibujo del ahorcado en canvas
-│   ├── scores.js       # Ranking local (localStorage)
-│   ├── words.js        # Diccionario (resources/palabras.py del original)
-│   └── constants.js    # Constantes (fallos, claves, colores)
-└── tests/
-    ├── game.test.js    # Pruebas de las reglas
-    └── scores.test.js  # Pruebas del ranking
+│   ├── app.js          # Punto de entrada de la aplicación
+│   ├── main.js         # Pantallas, eventos de teclado y coordinación UI
+│   ├── game.js         # Estado y reglas de la partida (sin DOM)
+│   ├── renderer.js     # Renderizado del HUD, horca, casilleros y letras usadas
+│   ├── scores.js       # Lectura, ordenamiento y guardado en localStorage
+│   ├── words.js        # Diccionario y selección de palabras en español
+│   └── constants.js    # Límites, dimensiones de canvas y claves de storage
+├── tests/
+│   ├── game.test.js    # Pruebas de reglas, aciertos, fallos y victoria/derrota
+│   └── scores.test.js  # Pruebas del ranking local
+├── package.json        # Scripts de servidor local y pruebas
+└── README.md           # Documentación del repositorio
 ```
 
-## 🚀 Puesta en marcha
+---
 
-Requisitos: un navegador moderno. Para las pruebas, Node.js 18 o superior.
+## 🚀 Puesta en marcha y pruebas
+
+| Requisito | Uso |
+|---|---|
+| Navegador moderno | Ejecutar el juego en local o desde GitHub Pages |
+| Node.js 18+ | Ejecutar la suite de pruebas unitarias |
 
 ```bash
-npm start            # http://localhost:8000
+# Levantar servidor estático local
+npm start
+
+# Ejecutar pruebas unitarias
 npm test
 ```
 
-## 🌐 Despliegue en GitHub Pages
-
-1. En el repositorio, ir a **Settings → Pages**.
-2. En **Build and deployment → Source**, elegir **Deploy from a branch**.
-3. Elegir la rama **main** y la carpeta **/ (root)**, y guardar.
-
-Cada push a `main` actualiza el sitio.
-
-## 🛠️ Tecnologías
-
-- HTML5 Canvas y JavaScript con módulos ES (sin frameworks)
-- `node:test` para las pruebas unitarias
+---
 
 ## 📄 Licencia
 
